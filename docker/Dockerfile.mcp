@@ -1,0 +1,11 @@
+# MCP Server container — pulls in all official MCP server implementations
+FROM node:20-alpine
+
+RUN npm install -g \
+    @modelcontextprotocol/server-postgres \
+    @modelcontextprotocol/server-mysql \
+    @modelcontextprotocol/server-sqlite
+
+WORKDIR /app
+# Entry point is overridden at runtime via docker run command args
+CMD ["node", "-e", "console.log('MCP server ready')"]

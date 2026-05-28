@@ -1,0 +1,36 @@
+{
+  "name": "databridge-ai",
+  "version": "0.1.0-alpha",
+  "description": "Secure MCP Gateway for Database AI Access",
+  "main": "dist/api/server.js",
+  "scripts": {
+    "dev": "ts-node src/api/server.ts",
+    "build": "tsc",
+    "start": "node dist/api/server.js",
+    "docker:up": "docker-compose -f docker/docker-compose.yml up -d",
+    "docker:down": "docker-compose -f docker/docker-compose.yml down",
+    "db:init": "docker-compose -f docker/docker-compose.yml exec postgres psql -U databridge -d databridge -f /docker-entrypoint-initdb.d/init.sql"
+  },
+  "keywords": ["mcp", "database", "ai", "security", "cursor", "claude", "agent"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "pg": "^8.11.3",
+    "pg-query-parser": "^1.0.4",
+    "express": "^4.18.2",
+    "uuid": "^9.0.0",
+    "ioredis": "^5.3.2",
+    "jsonwebtoken": "^9.0.2",
+    "bcrypt": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/express": "^4.17.21",
+    "@types/uuid": "^9.0.7",
+    "@types/pg": "^8.10.9",
+    "@types/bcrypt": "^5.0.2",
+    "typescript": "^5.3.2",
+    "ts-node": "^10.9.2"
+  }
+}
